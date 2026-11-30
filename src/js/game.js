@@ -57,7 +57,7 @@ if (gameItem) {
 
 setInterval(updatePostTime, 60000);
 
-// adiciona animação às sanfonas
+// Adiciona animação às sanfonas
 statDetails.forEach((details) => {
   const summary = details.querySelector("summary");
   const accordion = details.querySelector(".stat-accordion");
@@ -86,6 +86,7 @@ statDetails.forEach((details) => {
   });
 });
 
+// Botão de carregamento de comentários
 showMoreBtn.addEventListener("click", function handler() {
   dispCommentCount += LOAD_COMMENT_COUNT;
   loadComments(gameItem);
@@ -95,6 +96,7 @@ showMoreBtn.addEventListener("click", function handler() {
   }
 });
 
+// Pega os dados estáticos do jogo
 async function getData(game) {
   try {
     const response = await fetch(gameData);
@@ -110,6 +112,7 @@ async function getData(game) {
   }
 }
 
+// Carrega os dados estáticos na página
 function loadPage(gameInfo, gameId) {
   const game = gameInfo.find((item) => item.id === gameId);
 
@@ -151,7 +154,7 @@ function loadPage(gameInfo, gameId) {
   return true;
 }
 
-// carrega a lista de selos
+// Pega a lista completa de selos
 function getBadgeCatalog() {
   if (!badgeCatalog) {
     badgeCatalog = fetch(badgeData).then((response) => {
@@ -169,6 +172,7 @@ function getBadgeCatalog() {
   return badgeCatalog;
 }
 
+// Carrega as estatísticas do jogo
 function loadStats(gameItem) {
   let total = 0;
   let ratedCat = 0;
@@ -210,6 +214,7 @@ function loadStats(gameItem) {
   numComments.textContent = shortenNum(gameItem.numComments);
 }
 
+// Carrega os comentários do jogo
 function loadComments(gameItem) {
   posts.replaceChildren();
 
@@ -239,6 +244,7 @@ function loadComments(gameItem) {
   updatePostTime();
 }
 
+// Atualiza o tempo decorrido desde a postagem dos comentários
 function updatePostTime() {
   const times = document.querySelectorAll(".post__time");
 
@@ -256,6 +262,7 @@ function updatePostTime() {
   });
 }
 
+// Exibe os selos na página
 async function showBadges() {
   if (gameItem.numRatings < BADGE_MIN_RATINGS) {
     return;

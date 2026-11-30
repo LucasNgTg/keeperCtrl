@@ -1,3 +1,4 @@
+// Abrevia números na casa de milhares ou milhões
 function shortenNum(num) {
   let result;
 
@@ -20,6 +21,7 @@ function shortenNum(num) {
   return num.toString();
 }
 
+// Converte um Unix Time para o tempo decorrido desde sua ocorrência
 function relativeTime(commentDate) {
   const timestamp = Number(commentDate);
 
@@ -59,6 +61,7 @@ function createIcon(name) {
   return icon;
 }
 
+// Retorna o item do localStorage em formato de objeto
 function getGameItem(gameId) {
   return JSON.parse(localStorage.getItem(gameId));
 }

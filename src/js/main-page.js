@@ -3,6 +3,7 @@ const numRatings = document.getElementById("num-ratings");
 
 displayStats();
 
+// Exibe o número de jogos registrados e o número total de avaliações
 async function displayStats() {
   const response = await fetch('src/data/games.json');
   const games = await response.json();

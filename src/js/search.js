@@ -22,12 +22,14 @@ getData();
 previous.addEventListener("click", () => showPage(currentPage - 1));
 next.addEventListener("click", () => showPage(currentPage + 1));
 
+// Atualiza a página exibida ao navegar no histórico
 window.addEventListener("popstate", () => {
   const page = Math.min(getPageFromURL(), pageTotal);
 
   showPage(page, false);
 });
 
+// Pega os dados dos jogos e carrega a página
 async function getData() {
   try {
     const response = await fetch(gameData);
@@ -57,6 +59,7 @@ async function getData() {
   }
 }
 
+// Carrega a página com os resultados da busca
 function loadPage(games, query) {
   searchTerm.textContent = query;
   document.title = `${query} - Pesquisa keeperCtrl`;
@@ -86,6 +89,7 @@ function loadPage(games, query) {
   initializePagination(gameCards);
 }
 
+// Cria o card do jogo
 function createGameResult(game, index) {
   const stats = getGameItem(game.id);
 
@@ -257,6 +261,7 @@ function initializePagination(results) {
   navigation.hidden = pageTotal <= 1;
 }
 
+// Exibe a página atual
 function showPage(page, updateURL = true) {
   // Se a página estiver fora dos limites estabelecidos, não fazer nada
   if (page < 1 || page > pageTotal) {

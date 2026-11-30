@@ -26,6 +26,7 @@ const categoryRadios = Array.from(
 
 loadBadges();
 
+// Permite fechar o modal ao clicar no backdrop
 modal.addEventListener("click", (e) => {
   if (e.target === modal) {
     modal.close();
@@ -74,12 +75,14 @@ ratingCategories.addEventListener("change", () => {
 
 ratingForm.addEventListener("change", showLiveScore);
 
+// Permite fechar a notificação ao clicar na página
 document.addEventListener("click", (e) => {
   if (submitMsg.classList.contains("visible") && !submitMsg.contains(e.target)) {
     hideSubmitMsg();
   }
 });
 
+// Carrega os selos no modal
 async function loadBadges() {
   try {
     const badges = await getBadgeCatalog();
@@ -126,6 +129,7 @@ async function loadBadges() {
   }
 }
 
+// Processa os dados do formulário no envio
 function submitRating() {
   const formData = new FormData(ratingForm);
   gameItem = getGameItem(gameId);
@@ -200,6 +204,7 @@ function submitRating() {
   return true;
 }
 
+// Gera a estrutura das estatísticas para o localStorage
 function generateStats(vals) {
   const object = {
     numComments: 0,
@@ -262,6 +267,7 @@ function generateStats(vals) {
   return object;
 }
 
+// Navegação de passos do modal
 function moveStep(direction) {
     const currentStep = categoryRadios.findIndex(radio => radio.checked);
     const targetStep = currentStep + direction;
@@ -275,6 +281,7 @@ function moveStep(direction) {
     btnPrevious.disabled = targetStep === 0;
 }
 
+// Atualiza a pontuação geral mostrada no modal
 function showLiveScore() {
   const formData = new FormData(ratingForm);
 
@@ -320,6 +327,7 @@ function showLiveScore() {
   }
 }
 
+// Exibe a notificação usada após o envio da avaliação
 function showSubmitMsg(msg, style) {
   submitMsgMsg.textContent = msg;
   submitMsg.classList.add("shown");
@@ -343,6 +351,7 @@ function showSubmitMsg(msg, style) {
   });
 }
 
+// Omite a notificação usada após o envio da avaliação
 function hideSubmitMsg() {
   submitMsg.classList.remove("visible");
   submitMsg.addEventListener("transitionend", function handler() {
