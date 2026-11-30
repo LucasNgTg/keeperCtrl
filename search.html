@@ -4,14 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pesquise jogos no KeeperCtrl e confira informações, avaliações e comentários da comunidade.">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="KeeperCtrl">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="KeeperCtrl">
-  <meta property="og:title" content="Pesquisar jogos | KeeperCtrl">
-  <meta property="og:description" content="Pesquise jogos no KeeperCtrl e confira informações, avaliações e comentários da comunidade.">
-  <title> | keeperCtrl</title>
+
+  <title>Pesquisar jogos | keeperCtrl</title>
+
+  <meta name="description"
+    content="Pesquise jogos no keeperCtrl e confira informações, avaliações e comentários da comunidade.">
+
   <link rel="icon" type="image/x-icon" href="assets/favicon.png">
 
   <!-- Montserrat -->
@@ -45,7 +43,8 @@
   <main>
     <section class="results-wrapper" aria-label="Resumo e listagem dos resultados">
       <p class="results-txt clr-text">
-        <strong class="clr-main"><span id="num-results" aria-live="polite" aria-atomic="true"></span> resultados</strong>
+        <strong class="clr-main"><span id="num-results" aria-live="polite" aria-atomic="true"></span>
+          resultados</strong>
         encontrados para "<span id="query" aria-live="polite"></span>"
       </p>
 
@@ -55,21 +54,21 @@
     <footer class="pagination-wrapper" aria-label="Paginação dos resultados">
       <nav id="pagination-nav" aria-label="Navegação entre páginas">
         <ul id="pagination">
-        <li>
-          <button id="page-back" type="button" aria-label="Página anterior" disabled>
-            <svg viewBox="0 0 640 640" aria-hidden="true" focusable="false">
-              <use href="assets/icons.svg#caret"></use>
-            </svg>
-          </button>
-        </li>
-        <ul id="pages"></ul>
-        <li>
-          <button id="page-forward" type="button" aria-label="Próxima página">
-            <svg viewBox="0 0 640 640" aria-hidden="true" focusable="false">
-              <use href="assets/icons.svg#caret"></use>
-            </svg>
-          </button>
-        </li>
+          <li>
+            <button id="page-back" type="button" aria-label="Página anterior" disabled>
+              <svg viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#caret"></use>
+              </svg>
+            </button>
+          </li>
+          <ul id="pages"></ul>
+          <li>
+            <button id="page-forward" type="button" aria-label="Próxima página">
+              <svg viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+                <use href="assets/icons.svg#caret"></use>
+              </svg>
+            </button>
+          </li>
         </ul>
       </nav>
     </footer>
